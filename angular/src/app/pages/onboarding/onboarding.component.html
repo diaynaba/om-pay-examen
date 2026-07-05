@@ -1,0 +1,23 @@
+<div class="om-screen onboarding">
+  <div class="hero"></div>
+
+  <div class="content">
+    <div class="brand">
+      <span class="logo-mini">OM</span>
+      <h2><span class="om-orange-text">Orange</span> Money</h2>
+    </div>
+
+    <h3 class="om-orange-text">{{ slides[current].title.split(' ')[0] }}
+      <span class="om-text">{{ slides[current].title.substring(slides[current].title.indexOf(' ')) }}</span>
+    </h3>
+    <p class="om-text-muted">{{ slides[current].text }}</p>
+
+    <div class="dots">
+      <span *ngFor="let s of slides; let i = index" class="dot" [class.active]="i === current"></span>
+    </div>
+
+    <button class="om-btn" (click)="next()">
+      {{ current < slides.length - 1 ? 'Suivant' : 'Commencer' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="login-page">
+
+    <div class="overlay">
+
+        <img src="assets/images/logo.png" class="logo">
+
+        <h1>
+            <span class="orange">Orange</span> Money
+        </h1>
+
+        <h2>Bienvenue sur OM Pay</h2>
+
+        <p>Entrez votre numéro mobile</p>
+
+        <div class="phone-box">
+
+            <select>
+
+                <option>+221</option>
+
+            </select>
+
+            <input
+                type="text"
+                placeholder="Saisir mon numéro"
+                [(ngModel)]="phone">
+
+        </div>
+
+        <button (click)="login()">
+
+            Se connecter
+
+        </button>
+
+    </div>
+
+</div>

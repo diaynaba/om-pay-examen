@@ -1,0 +1,18 @@
+<div class="om-screen history">
+  <div class="header">
+    <button class="icon-btn" (click)="back()">←</button>
+    <h2>Historique</h2>
+  </div>
+
+  <div class="tx-list">
+    <div class="tx-item" *ngFor="let tx of transactions">
+      <div class="tx-icon">{{ tx.type === 'TRANSFER' ? '↗' : '💳' }}</div>
+      <div class="tx-info">
+        <span>{{ tx.type === 'TRANSFER' ? "Transfert d'argent" : 'Paiement marchand' }}</span>
+        <span class="om-text-muted small">{{ tx.receiver }} · {{ tx.createdAt | date:'dd/MM HH:mm' }}</span>
+      </div>
+      <div class="tx-amount">- {{ tx.amount | number:'1.0-0' }} CFA</div>
+    </div>
+    <p class="om-text-muted" *ngIf="!transactions.length">Aucune transaction</p>
+  </div>
+</div>

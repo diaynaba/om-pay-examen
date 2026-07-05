@@ -1,0 +1,20 @@
+<div class="om-screen pin-screen">
+  <div class="dots-row">
+    <span *ngFor="let i of [0,1,2,3]" class="pin-dot" [class.filled]="pin.length > i"></span>
+  </div>
+
+  <p class="om-text-muted title">Veuillez saisir votre code secret Orange Money !</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div class="keypad">
+    <button *ngFor="let k of keys" class="key" [class.action]="k === 'del' || k === 'ok'" (click)="press(k)">
+      <ng-container [ngSwitch]="k">
+        <span *ngSwitchCase="'del'">⌫</span>
+        <span *ngSwitchCase="'ok'">✓</span>
+        <span *ngSwitchDefault>{{ k }}</span>
+      </ng-container>
+    </button>
+  </div>
+
+  <button class="close-btn" (click)="close()">Fermer</button>
+</div>

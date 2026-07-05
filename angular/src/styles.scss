@@ -1,0 +1,62 @@
+:root {
+  --om-orange: #ff7900;
+  --om-orange-dark: #e56b00;
+  --om-bg: #0f0f10;
+  --om-bg-card: #1c1c1e;
+  --om-text: #f5f5f5;
+  --om-text-muted: #9a9a9a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--om-bg);
+  color: var(--om-text);
+  font-family: 'Poppins', sans-serif;
+}
+
+.om-screen {
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--om-bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.om-btn {
+  background: var(--om-orange);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 16px;
+  width: 100%;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.om-btn:hover { background: var(--om-orange-dark); }
+.om-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.om-card {
+  background: var(--om-bg-card);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.om-input {
+  background: #151517;
+  border: 1px solid #333;
+  color: var(--om-text);
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+}
+.om-input:focus { outline: none; border-color: var(--om-orange); }
+
+.om-text-muted { color: var(--om-text-muted); }
+.om-orange-text { color: var(--om-orange); }

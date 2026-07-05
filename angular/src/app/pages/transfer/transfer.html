@@ -1,0 +1,28 @@
+<div class="container mt-4">
+
+<h2>Transfert</h2>
+
+<div class="card p-4">
+
+<input
+class="form-control mb-3"
+placeholder="Téléphone destinataire"
+[(ngModel)]="receiver">
+
+<input
+class="form-control mb-3"
+type="number"
+placeholder="Montant"
+[(ngModel)]="amount">
+
+<button
+class="btn btn-warning w-100"
+(click)="transfer()">
+
+Transférer
+
+</button>
+
+</div>
+
+</div>

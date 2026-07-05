@@ -1,0 +1,29 @@
+<div class="om-screen login">
+  <div class="hero"></div>
+
+  <div class="content">
+    <div class="brand">
+      <span class="logo-mini">OM</span>
+      <h2><span class="om-orange-text">Orange</span> Money</h2>
+    </div>
+
+    <h3>Bienvenue sur <span class="om-orange-text">OM PAY</span> !</h3>
+    <p class="om-text-muted">Entrez votre numéro mobile pour vous connecter</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="phone-row">
+        <div class="country">🇸🇳 +221</div>
+        <input class="om-input" type="tel" placeholder="Saisir mon numéro"
+               [(ngModel)]="phone" name="phone" required />
+      </div>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" class="om-btn" [disabled]="loading || !phone">
+        {{ loading ? 'Vérification...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <p class="copyright om-text-muted">© Copyright - Orange Money Group, tous droits réservés</p>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="om-screen payment">
+  <div class="header">
+    <button class="icon-btn" (click)="back()">←</button>
+    <h2>Payer</h2>
+  </div>
+
+  <div class="om-card">
+    <label>Code marchand</label>
+    <input class="om-input" [(ngModel)]="merchantCode" name="merchantCode" placeholder="Ex: MCH001" />
+
+    <label class="mt">Montant</label>
+    <input class="om-input" type="number" [(ngModel)]="amount" name="amount" placeholder="0 FCFA" />
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="success">Paiement effectué avec succès !</p>
+
+    <button class="om-btn mt" (click)="pay()" [disabled]="loading || !merchantCode || !amount">
+      {{ loading ? 'Traitement...' : 'Payer' }}
+    </button>
+  </div>
+</div>

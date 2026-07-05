@@ -1,0 +1,38 @@
+.onboarding {
+  background: #0f0f10;
+}
+.hero {
+  height: 40vh;
+  background: linear-gradient(180deg, rgba(15,15,16,0) 0%, #0f0f10 90%), #2a2015;
+}
+.content {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.logo-mini {
+  width: 36px; height: 36px;
+  background: var(--om-orange);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff;
+}
+h3 { font-size: 22px; margin-bottom: 10px; }
+.dots {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #444;
+}
+.dot.active { background: var(--om-orange); width: 20px; border-radius: 4px; }

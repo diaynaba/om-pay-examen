@@ -1,0 +1,52 @@
+<p>dashboard works!</p>
+<div class="dashboard">
+
+<h2>Orange Money</h2>
+
+<div class="card">
+
+<h3>Mon solde</h3>
+
+<h1>
+
+{{showBalance ? balance+' FCFA' : '********'}}
+
+</h1>
+
+<button (click)="showBalance=!showBalance">
+
+{{showBalance?'Masquer':'Afficher'}}
+
+</button>
+
+</div>
+
+<div class="actions">
+
+<button>Transférer</button>
+
+<button>Payer</button>
+
+<button>Scanner</button>
+
+</div>
+
+<h3>Historique</h3>
+
+<div class="history" *ngFor="let h of history">
+
+<div>
+
+{{h.type}}
+
+</div>
+
+<div>
+
+{{h.amount}} FCFA
+
+</div>
+
+</div>
+
+</div>

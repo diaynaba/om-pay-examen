@@ -1,0 +1,31 @@
+<div class="pin-page">
+
+<h2>Code secret</h2>
+
+<div class="dots">
+
+<div *ngFor="let d of [1,2,3,4]">
+
+{{ pin.length>=d ? '●' : '○' }}
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<button *ngFor="let n of [1,2,3,4,5,6,7,8,9]" (click)="press(n.toString())">
+
+{{n}}
+
+</button>
+
+<button (click)="remove()">⌫</button>
+
+<button (click)="press('0')">0</button>
+
+<button (click)="remove()">X</button>
+
+</div>
+
+</div>

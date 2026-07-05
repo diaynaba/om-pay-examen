@@ -1,0 +1,21 @@
+<div class="om-screen transfer">
+  <div class="header">
+    <button class="icon-btn" (click)="back()">←</button>
+    <h2>Transférer</h2>
+  </div>
+
+  <div class="om-card">
+    <label>Numéro du destinataire</label>
+    <input class="om-input" [(ngModel)]="receiverPhone" name="receiverPhone" placeholder="77 xxx xx xx" />
+
+    <label class="mt">Montant</label>
+    <input class="om-input" type="number" [(ngModel)]="amount" name="amount" placeholder="0 FCFA" />
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="success">Transfert effectué avec succès !</p>
+
+    <button class="om-btn mt" (click)="transfer()" [disabled]="loading || !receiverPhone || !amount">
+      {{ loading ? 'Traitement...' : 'Transférer' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+# Backend
+backend/target/
+backend/.mvn/
+backend/*.log
+
+# Angular
+angular/node_modules/
+angular/dist/
+angular/.angular/
+
+# Flutter
+flutter/build/
+flutter/.dart_tool/
+flutter/.packages
+flutter/pubspec.lock
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

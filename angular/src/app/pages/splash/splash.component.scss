@@ -1,0 +1,22 @@
+.splash {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #1a1a1c, #0f0f10 70%);
+}
+.splash-content {
+  text-align: center;
+}
+.logo-badge {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 24px;
+  background: var(--om-orange);
+  color: #fff;
+  font-weight: 700;
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+h1 { font-size: 26px; margin: 0; }

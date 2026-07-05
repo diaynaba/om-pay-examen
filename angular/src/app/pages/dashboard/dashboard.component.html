@@ -1,0 +1,68 @@
+<div class="om-screen dashboard">
+  <div class="topbar">
+    <button class="icon-btn" (click)="toggleMenu()">☰</button>
+    <div class="qr-mini">▦</div>
+  </div>
+
+  <h2>Bonjour <span class="om-orange-text">{{ user?.fullname?.split(' ')?.[0] }}</span></h2>
+  <div class="balance-row">
+    <span class="balance" *ngIf="!balanceHidden">{{ user?.balance | number:'1.0-0' }} FCFA</span>
+    <span class="balance" *ngIf="balanceHidden">••••••• FCFA</span>
+    <button class="eye-btn" (click)="toggleBalance()">{{ balanceHidden ? '👁' : '🙈' }}</button>
+  </div>
+
+  <div class="om-card action-card">
+    <div class="tabs">
+      <label class="tab">
+        <input type="radio" name="mode" value="pay" [(ngModel)]="mode" /> Payer
+      </label>
+      <label class="tab">
+        <input type="radio" name="mode" value="transfer" [(ngModel)]="mode" /> Transférer
+      </label>
+    </div>
+
+    <input class="om-input" [placeholder]="mode === 'pay' ? 'Saisir le numéro/code marchand' : 'Saisir le numéro du destinataire'"
+           [(ngModel)]="target" name="target" />
+    <input class="om-input mt" type="number" placeholder="Saisir le montant" [(ngModel)]="amount" name="amount" />
+
+    <button class="om-btn mt" (click)="validate()">Valider</button>
+  </div>
+
+  <div class="maxit-row">
+    <span class="om-text-muted">Pour toute autre opération</span>
+    <button class="maxit-btn">
+      <span class="maxit-badge">Max it</span> Accéder à Max it
+    </button>
+  </div>
+
+  <div class="history-header">
+    <h3>Historique</h3>
+    <button class="icon-btn" (click)="goHistory()">↻</button>
+  </div>
+
+  <div class="tx-list">
+    <div class="tx-item" *ngFor="let tx of transactions">
+      <div class="tx-icon">{{ tx.type === 'TRANSFER' ? '↗' : '💳' }}</div>
+      <div class="tx-info">
+        <span>{{ tx.type === 'TRANSFER' ? "Transfert d'argent" : 'Paiement marchand' }}</span>
+        <span class="om-text-muted small">{{ tx.receiver }}</span>
+      </div>
+      <div class="tx-amount">- {{ tx.amount | number:'1.0-0' }} CFA</div>
+    </div>
+    <p class="om-text-muted" *ngIf="!transactions.length">Aucune transaction récente</p>
+  </div>
+
+  <div class="version om-text-muted">OMPAY Version - 1.1.0</div>
+
+  <div class="side-menu" *ngIf="menuOpen">
+    <div class="avatar">👤</div>
+    <h4>{{ user?.fullname }}</h4>
+    <p class="om-text-muted">{{ user?.phone }}</p>
+    <hr />
+    <div class="menu-row"><span>⚙️ Sombre</span> <span class="toggle on"></span></div>
+    <div class="menu-row"><span>▦ Scanner</span> <span class="toggle on"></span></div>
+    <div class="menu-row"><span>🌐 Français</span> <span>▾</span></div>
+    <div class="menu-row" (click)="goSettings()"><span>⚙️ Paramètres</span></div>
+    <div class="menu-row logout" (click)="logout()"><span>⏻ Se déconnecter</span></div>
+  </div>
+</div>

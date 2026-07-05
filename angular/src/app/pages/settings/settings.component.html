@@ -1,0 +1,22 @@
+<div class="om-screen settings">
+  <div class="header">
+    <button class="icon-btn" (click)="back()">←</button>
+    <h2>Paramètres</h2>
+  </div>
+
+  <div class="profile">
+    <div class="avatar">👤</div>
+    <h3>{{ user?.fullname }}</h3>
+    <p class="om-text-muted">{{ user?.phone }}</p>
+  </div>
+
+  <div class="om-card">
+    <div class="row"><span>⚙️ Sombre</span><span class="toggle" [class.on]="darkMode" (click)="darkMode = !darkMode"></span></div>
+    <div class="row"><span>▦ Scanner</span><span class="toggle" [class.on]="scanner" (click)="scanner = !scanner"></span></div>
+    <div class="row"><span>🌐 Français</span><span>▾</span></div>
+  </div>
+
+  <button class="om-btn logout-btn" (click)="logout()">Se déconnecter</button>
+
+  <div class="version om-text-muted">OMPAY Version - 1.1.0</div>
+</div>
